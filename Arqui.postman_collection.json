@@ -1,0 +1,288 @@
+{
+	"info": {
+		"_postman_id": "3e5e338e-5017-40b3-93f8-d0bf7ffc2cb3",
+		"name": "Arqui",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "39789209"
+	},
+	"item": [
+		{
+			"name": "Player",
+			"item": [
+				{
+					"name": "get player",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{domain}}/players/{{playerId}}",
+							"host": [
+								"{{domain}}"
+							],
+							"path": [
+								"players",
+								"{{playerId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create player",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Robbin\",\r\n  \"level\": 1,\r\n  \"experience\": 120,\r\n  \"skills\": {\r\n    \"mining\": 2,\r\n    \"woodcutting\": 3,\r\n    \"crafting\": 1\r\n  },\r\n  \"inventory\": [],\r\n  \"learnableRecipes\": []\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{domain}}/players",
+							"host": [
+								"{{domain}}"
+							],
+							"path": [
+								"players"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update player",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Robbin2\",\r\n  \"level\": 1,\r\n  \"experience\": 120,\r\n  \"skills\": {\r\n    \"mining\": 2,\r\n    \"woodcutting\": 3,\r\n    \"crafting\": 1\r\n  },\r\n  \"inventory\": []\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{domain}}/players/{{playerID}}",
+							"host": [
+								"{{domain}}"
+							],
+							"path": [
+								"players",
+								"{{playerID}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete player",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{domain}}/players/{{idPlayer}}",
+							"host": [
+								"{{domain}}"
+							],
+							"path": [
+								"players",
+								"{{idPlayer}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Resources",
+			"item": [
+				{
+					"name": "get locations",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{domain}}/locations",
+							"host": [
+								"{{domain}}"
+							],
+							"path": [
+								"locations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "gather",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"resource\":    {\r\n        \"name\": \"Bosque\",\r\n        \"type\": \"Tala\",\r\n        \"resources\": [\r\n            \"Madera de Roble\",\r\n            \"Madera de Pino\",\r\n            \"Arce Raro\"\r\n        ]\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{domain}}/players/{{playerId}}/gather",
+							"host": [
+								"{{domain}}"
+							],
+							"path": [
+								"players",
+								"{{playerId}}",
+								"gather"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Recipes",
+			"item": [
+				{
+					"name": "get all recipes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{domain}}/recipes",
+							"host": [
+								"{{domain}}"
+							],
+							"path": [
+								"recipes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get lerneable recipes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{domain}}/players/{{playerId}}/recipes",
+							"host": [
+								"{{domain}}"
+							],
+							"path": [
+								"players",
+								"{{playerId}}",
+								"recipes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "craft",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "    {\r\n        \"recipeId\": \"f769183e-b9b7-4cde-a761-015f54e8b42f\"\r\n    }\r\n    ",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{domain}}/players/{{playerId}}/craft",
+							"host": [
+								"{{domain}}"
+							],
+							"path": [
+								"players",
+								"{{playerId}}",
+								"craft"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "New Folder",
+			"item": [
+				{
+					"name": "inventory from player",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{domain}}/players/{{playerId}}/inventory",
+							"host": [
+								"{{domain}}"
+							],
+							"path": [
+								"players",
+								"{{playerId}}",
+								"inventory"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "inventory from player Copy",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{domain}}/players/{{playerId}}/inventory/{{itemID}}",
+							"host": [
+								"{{domain}}"
+							],
+							"path": [
+								"players",
+								"{{playerId}}",
+								"inventory",
+								"{{itemID}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "idLibro",
+			"value": "",
+			"type": "default"
+		}
+	]
+}

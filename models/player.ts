@@ -10,4 +10,5 @@ export interface Player
     skills: Skills;
     inventory: InventoryItem[];
     createdAt: Date;
+    learnableRecipes: Recipe[];
 }
