@@ -284,27 +284,5 @@ Los errores se manejan a través de middlewares personalizados que devuelven res
 
 Los repositorios implementan el patrón Singleton para asegurar que todos los servicios compartan la misma instancia de datos en memoria.
 
-## 🤝 Contribución
-
-1. Fork el proyecto
-2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
-3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
-4. Push a la rama (`git push origin feature/AmazingFeature`)
-5. Abre un Pull Request
-
-## 📝 Licencia
-
-Este proyecto está bajo la Licencia ISC. Ver el archivo `LICENSE` para más detalles.
-
-## 📞 Soporte
-
-Si tienes preguntas o encuentras problemas:
-
-1. Revisa los [issues](https://github.com/betinakd/tarea2Arq/issues) existentes
-2. Crea un nuevo issue si es necesario
-3. Contacta al maintainer del proyecto
-
----
-
 </content>
-<parameter name="filePath">c:\Users\Betin\OneDrive\Escritorio\tarea2Arq\README.md
+
