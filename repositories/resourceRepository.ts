@@ -1,20 +1,16 @@
-import { Gather } from "../models/gather";
-import { Resource } from "../models/resource";
-
-export interface Location {
-    name: string;
-    type: string;
-    resources: string[];
-}
+import { InventoryItem } from "../models/inventoryItem";
+import { Location } from "../models/location";
+import { Player } from "../models/player";
+import { InMemoryPlayerRepository } from "./playerRepository";
 
 export interface ResourceRepository {
     getAllLocations(): Promise<Location[]>;
-    gatherResource(playerId: string, item: Resource): Promise<Resource | null>;
+    gatherResource(playerId: string, loc: Location): Promise<Player | null>;
 }
 
 export class InMemoryResourceRepository implements ResourceRepository {
     private static instance: InMemoryResourceRepository;
-
+    private userRepository = InMemoryPlayerRepository.getInstance();
     private locations: Location[] = [
         {
             name: "Bosque",
@@ -33,7 +29,6 @@ export class InMemoryResourceRepository implements ResourceRepository {
         },
     ];
 
-    private gathers: Gather[] = [];
 
     private constructor() { }
 
@@ -48,12 +43,38 @@ export class InMemoryResourceRepository implements ResourceRepository {
         return this.locations;
     }
 
-    async gatherResource(playerId: string, item: Resource): Promise<Resource | null> {
-        if (!playerId || !item) {
-            return null;
-        }
-        const gather: Gather = { playerId, resource: item };
-        this.gathers.push(gather);
-        return item;
+async gatherResource(playerId: string, loc: Location): Promise<Player | null> {
+    if (!playerId || !loc) {
+        return null;
     }
+
+    const player = await this.userRepository.getPlayerById(playerId);
+    if (!player) {
+        return null;
+    }
+
+    // Buscar la ubicación real por nombre
+    const location = this.locations.find(l => l.name === loc.name);
+    if (!location) return null;
+
+    for (const resource of location.resources) {
+        let item = player.inventory.find(i => i.name === resource);
+
+        if (item) {
+            item.quantity += 1;
+        } else {
+
+            const newItem: InventoryItem = {
+                id: crypto.randomUUID(),
+                name: resource,
+                quantity: 1
+            };
+            player.inventory.push(newItem);
+        }
+    }
+
+    await this.userRepository.updatePlayer(playerId, player);
+
+    return player;
+}
 }

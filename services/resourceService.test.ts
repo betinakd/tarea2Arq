@@ -20,8 +20,9 @@ describe('ResourceService', () => {
     });
 
     it('should gather a resource and add it to inventory', async () => {
-        const resource = { name: 'Madera de Roble', type: 'Tala', resources: [] };
-        const player = await resourceService.gatherResource(playerId, resource) as any; // o as Player si tienes el tipo importado
+        const locations = await resourceService.getLocations();
+        const bosque = locations.find(l => l.name === 'Bosque');
+        const player = await resourceService.gatherResource(playerId, bosque!) as any;
         expect(player).toBeTruthy();
         expect(player.inventory.find((i: any) => i.name === 'Madera de Roble')).toBeDefined();
     });

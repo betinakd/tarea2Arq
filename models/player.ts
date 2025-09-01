@@ -1,3 +1,4 @@
+import { Recipe } from "../repositories/recipeRepository.js";
 import type { InventoryItem } from "./inventoryItem.js";
 import type { Skills } from "./skills.js";
 

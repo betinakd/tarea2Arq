@@ -1,4 +1,7 @@
 import crypto from 'crypto';
+import { InMemoryPlayerRepository } from './playerRepository';
+import { Player } from '../models/player';
+import { InventoryItem } from '../models/inventoryItem';
 
 export interface Recipe {
   id: string;
@@ -14,7 +17,7 @@ export interface RecipeRepository {
 
 export class InMemoryRecipeRepository implements RecipeRepository {
   private static instance: InMemoryRecipeRepository;
-  private constructor() {}
+  private constructor() { }
 
   public static getInstance(): InMemoryRecipeRepository {
     if (!InMemoryRecipeRepository.instance) {
@@ -51,9 +54,57 @@ export class InMemoryRecipeRepository implements RecipeRepository {
       result: { itemId: 'Anillo Mágico', quantity: 1 },
       experienceGain: 30,
     },
+    {
+      id: crypto.randomUUID(),
+      name: 'Espada de Madera de Roble',
+      materials: [
+        { itemId: 'Madera de Roble', quantity: 1 },
+
+      ],
+      result: { itemId: 'Espada de Madera de Roble', quantity: 1 },
+      experienceGain: 30,
+    },
   ];
 
   async getAllRecipes(): Promise<Recipe[]> {
     return this.recipes;
+  }
+
+  async craftRecipe(playerId: string, recipeId: string): Promise<Player | null> {
+    const player = await InMemoryPlayerRepository.getInstance().getPlayerById(playerId);
+    if (!player) {
+      return null;
+    }
+
+    const recipe = this.recipes.find(r => r.id === recipeId);
+    if (!recipe) {
+      return null;
+    }
+
+    for (const material of recipe.materials) {
+      const inventoryItem = player.inventory.find(i => i.name === material.itemId);
+      if (!inventoryItem || inventoryItem.quantity < material.quantity) {
+        return null;
+      }
+    }
+
+    for (const material of recipe.materials) {
+      const inventoryItem = player.inventory.find(i => i.name === material.itemId);
+      if (inventoryItem) {
+        inventoryItem.quantity -= material.quantity;
+      }
+    }
+
+    const newItem: InventoryItem = {
+      id: crypto.randomUUID(),
+      name: recipe.result.itemId,
+      quantity: recipe.result.quantity,
+    };
+
+    player.experience += recipe.experienceGain;
+    player.inventory.push(newItem);
+
+    await InMemoryPlayerRepository.getInstance().updatePlayer(playerId, player);
+    return player;
   }
 }

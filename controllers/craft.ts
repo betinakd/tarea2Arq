@@ -20,3 +20,4 @@ export const getLearnableRecipes = async (req: Request, res: Response) => {
   const recipes = await craftService.getLearnableRecipes(playerId);
   res.status(200).json(recipes);
 };
+

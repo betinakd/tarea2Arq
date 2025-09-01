@@ -141,7 +141,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"resource\":    {\r\n        \"name\": \"Bosque\",\r\n        \"type\": \"Tala\",\r\n        \"resources\": [\r\n            \"Madera de Roble\",\r\n            \"Madera de Pino\",\r\n            \"Arce Raro\"\r\n        ]\r\n    }\r\n}",
+							"raw": "{\r\n        \"name\": \"Bosque\",\r\n        \"type\": \"Tala\",\r\n        \"resources\": [\r\n            \"Madera de Roble\",\r\n            \"Madera de Pino\",\r\n            \"Arce Raro\"\r\n        ]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -210,7 +210,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "    {\r\n        \"recipeId\": \"f769183e-b9b7-4cde-a761-015f54e8b42f\"\r\n    }\r\n    ",
+							"raw": "    {\r\n        \"recipeId\": \"97ded208-d127-49c4-a6a6-f1df092537bb\"\r\n    }\r\n    ",
 							"options": {
 								"raw": {
 									"language": "json"

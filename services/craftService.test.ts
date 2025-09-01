@@ -15,7 +15,7 @@ describe('CraftService', () => {
       experience: 0,
       skills: { mining: 1, woodcutting: 1, crafting: 1 },
       inventory: [
-        { id: 'Madera de Roble', name: 'Madera de Roble', quantity: 10 }
+        { id: 'some-uuid-1', name: 'Madera de Roble', quantity: 10 }
       ]
     } as any);
     playerId = player.id;

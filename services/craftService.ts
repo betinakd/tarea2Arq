@@ -17,25 +17,9 @@ export class CraftService {
         if (!player) throw new ApiError(404, 'Player not found');
         const recipe = (await this.recipeRepo.getAllRecipes()).find(r => r.id === recipeId);
         if (!recipe) throw new ApiError(404, 'Recipe not found');
-        for (const mat of recipe.materials) {
-            const invItem = player.inventory.find(i => i.name === mat.itemId);
-            if (!invItem || invItem.quantity < mat.quantity) {
-                throw new ApiError(400, 'Not enough materials');
-            }
-        }
-        for (const mat of recipe.materials) {
-            const invItem = player.inventory.find(i => i.name === mat.itemId);
-            if (invItem) invItem.quantity -= mat.quantity;
-        }
-        const resultItem = player.inventory.find(i => i.name === recipe.result.itemId);
-        if (resultItem) {
-            resultItem.quantity += recipe.result.quantity;
-        } else {
-            player.inventory.push({ id: recipe.result.itemId, name: recipe.result.itemId, quantity: recipe.result.quantity });
-        }
-        player.experience += recipe.experienceGain;
-        await this.playerService.updatePlayer(playerId, player);
-        return player;
+        const result = await this.recipeRepo.craftRecipe(playerId, recipeId);
+        if (result == null) throw new ApiError(400, 'Crafting failed');
+        return result;
     }
 
     async getLearnableRecipes(playerId: string): Promise<Recipe[]> {
